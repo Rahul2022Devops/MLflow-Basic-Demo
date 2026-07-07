@@ -21,6 +21,13 @@ import logging
 logging.basicConfig(level=logging.WARN)
 logger = logging.getLogger(__name__)
 
+import dagshub
+dagshub.init(repo_owner='rahulhasanhelp', repo_name='MLflow-Basic-Demo', mlflow=True)
+
+import mlflow
+with mlflow.start_run():
+  mlflow.log_param('parameter name', 'value')
+  mlflow.log_metric('metric name', 1)
 
 def eval_metrics(actual, pred):
     rmse = np.sqrt(mean_squared_error(actual, pred))
@@ -77,13 +84,13 @@ if __name__ == "__main__":
 
         
         # # For remote server only (Dagshub)
-        # remote_server_uri = "https://dagshub.com/entbappy/MLflow-Basic-Demo.mlflow"
-        # mlflow.set_tracking_uri(remote_server_uri)
-
-
-        # For remote server only (AWS)
-        remote_server_uri = "http://ec2-54-147-36-34.compute-1.amazonaws.com:5000/"
+        remote_server_uri = "https://dagshub.com/rahulhasanhelp/MLflow-Basic-Demo.mlflow"
         mlflow.set_tracking_uri(remote_server_uri)
+
+
+        # # For remote server only (AWS)
+        # remote_server_uri = "http://ec2-54-147-36-34.compute-1.amazonaws.com:5000/"
+        # mlflow.set_tracking_uri(remote_server_uri)
 
 
 

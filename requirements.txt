@@ -1,2 +1,3 @@
+dagshub
 mlflow==2.2.2
 boto3
